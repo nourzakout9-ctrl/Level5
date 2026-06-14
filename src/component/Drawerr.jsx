@@ -1,43 +1,54 @@
-import Toolbar from "@mui/material/Toolbar";
-import Drawer from "@mui/material/Drawer";
-import Divider from "@mui/material/Divider";
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
+import {
+  Divider,
+  Drawer,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Toolbar,
+} from "@mui/material";
 import MonetizationOnIcon from '@mui/icons-material/MonetizationOn';
 import AddBoxIcon from '@mui/icons-material/AddBox';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import TuneIcon from '@mui/icons-material/Tune';
 import LogoutIcon from '@mui/icons-material/Logout';
-export default function Drawerr({ drawerWidth }) {
+import { useNavigate } from "react-router";
+export default function Drawerr({drawerWidth}) {
+   let navigate = useNavigate();
   return (
     <Drawer
-      sx={{
-        width: `${drawerWidth}px`,
-        flexShrink: 0,
-        "& .MuiDrawer-paper": {
+        sx={{
           width: `${drawerWidth}px`,
-          boxSizing: "border-box",
-        },
-      }}
-      variant="permanent"
-      anchor="left"
-    >
-      <Toolbar />
-      <Divider />
-        <List>
-          <ListItem disablePadding>
-            <ListItemButton>
+          flexShrink: 0,
+          "& .MuiDrawer-paper": {
+            width: `${drawerWidth}px`,
+            boxSizing: "border-box",
+          },
+        }}
+        variant="permanent"
+        anchor="left"
+      >
+        <Toolbar />
+        <Divider/>
+         <List>
+         <ListItem disablePadding>
+            <ListItemButton onClick={() => {
+              navigate("/")
+            }
+            }>
               <ListItemIcon>
                 <MonetizationOnIcon />
               </ListItemIcon>
               <ListItemText primary="Expenese" />
             </ListItemButton>
           </ListItem>
+        
           <ListItem disablePadding>
-            <ListItemButton>
+            <ListItemButton  onClick={() => {
+              navigate("add")
+            }
+            }>
               <ListItemIcon>
                 <AddBoxIcon />
               </ListItemIcon>
@@ -69,6 +80,6 @@ export default function Drawerr({ drawerWidth }) {
             </ListItemButton>
           </ListItem>
           </List>
-    </Drawer>
-  );
+      </Drawer>
+  )
 }
