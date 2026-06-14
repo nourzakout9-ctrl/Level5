@@ -12,7 +12,6 @@ const router = createBrowserRouter(
     <Route path="/" element={<Root />}>
       <Route index element={<Expenses/>}/>
       <Route path="add" element={<Add/>}/>
-      
     </Route>
   )
 );
