@@ -9,3 +9,6 @@
   color:red;
   background-color: yellow;
 }
+.border{
+  border: 5px solid red;
+}
