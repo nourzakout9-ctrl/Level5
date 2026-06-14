@@ -1,28 +1,35 @@
 import { Outlet } from "react-router";
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton'
-import AppBar from '@mui/material/AppBar';
-import Toolbar from '@mui/material/Toolbar';
-import MenuIcon from '@mui/icons-material/Menu';
-import Link from '@mui/material/Link';
-
+import Button from "@mui/material/Button";
+import AppBar from "@mui/material/AppBar";
+import Toolbar from "@mui/material/Toolbar";
+import Link from "@mui/material/Link";
+import Avatar from "@mui/material/Avatar";
 export default function Root() {
   return (
     <div>
-<AppBar position="static">
+      <AppBar position="static">
         <Toolbar>
-          {/* <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
+          <Link
+            href="/"
+            sx={{
+              flexGrow: 1,
+              "&:hover": { textDecoration: "underline", fontSize: "18px" },
+            }}
+            color="inherit"
+            underline="none"
+          >
             Expenses
-          </Typography> */}
-          <Link href="/" sx={{ flexGrow: 1 }} color="inherit"
-          underline="none">Expenses</Link>
+          </Link>
           <Button color="inherit">Login</Button>
+          {/* <Avatar alt="user" src="./images/user.png" /> */}
+          <Avatar
+            alt="Travis Howard"
+            src="https://mui.com/static/images/avatar/2.jpg"
+          />
         </Toolbar>
       </AppBar>
 
       <Outlet />
-
     </div>
-  )
+  );
 }
