@@ -5,9 +5,11 @@ import TextField from '@mui/material/TextField';
 import ArrowIcon from '@mui/icons-material/ArrowForward';
 const ColorButton = styled(Button)(({ theme }) => ({
   color: theme.palette.getContrastText(indigo[500]),
-  backgroundColor: indigo[500],
+  // @ts-ignore
+  backgroundColor: theme.palette.malak.main,
   '&:hover': {
-    backgroundColor: indigo[700],
+    // @ts-ignore
+    backgroundColor: theme.palette.malak.main,
     scale: "0.9"
   },
 }));
