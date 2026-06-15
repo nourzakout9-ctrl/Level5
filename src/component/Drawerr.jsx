@@ -1,5 +1,4 @@
 import {
-  Button,
   Divider,
   Drawer,
   IconButton,
@@ -8,7 +7,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Toolbar,
   useTheme,
 } from "@mui/material";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
@@ -16,9 +14,11 @@ import AddBoxIcon from "@mui/icons-material/AddBox";
 import AccountBoxIcon from "@mui/icons-material/AccountBox";
 import TuneIcon from "@mui/icons-material/Tune";
 import LogoutIcon from "@mui/icons-material/Logout";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 export default function Drawerr({ drawerWidth, setMyMode }) {
+  let locate = useLocation();
+  console.log(locate.pathname);
   let navigate = useNavigate();
   const theme = useTheme();
   return (
@@ -35,23 +35,37 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
       anchor="left"
     >
       <List>
-
-  <ListItem disablePadding 
-  sx={{display:"flex" , justifyContent:"center" , mb:"15px"}}>
+        <ListItem
+          disablePadding
+          sx={{ display: "flex", justifyContent: "center", mb: "15px" }}
+        >
           <IconButton
-        onClick={() => {
-          localStorage.setItem("currentMode",theme.palette.mode === "dark" ? "light" : "dark")
-          setMyMode(theme.palette.mode === "light" ? "dark" : "light");
-        }}
-        color="inherit"
-      >
-        {theme.palette.mode === "dark" ? <Brightness7 sx={{color:"yellow"}} /> : <Brightness4 />}
-      </IconButton>
-</ListItem>
+            onClick={() => {
+              localStorage.setItem(
+                "currentMode",
+                theme.palette.mode === "dark" ? "light" : "dark",
+              );
+              setMyMode(theme.palette.mode === "light" ? "dark" : "light");
+            }}
+            color="inherit"
+          >
+            {theme.palette.mode === "dark" ? (
+              <Brightness7 sx={{ color: "yellow" }} />
+            ) : (
+              <Brightness4 />
+            )}
+          </IconButton>
+        </ListItem>
 
-  <Divider />
+        <Divider />
 
-        <ListItem disablePadding>
+        <ListItem
+          disablePadding
+          sx={{
+            // @ts-ignore
+            bgcolor: locate.pathname === "/" ? theme.palette.malak.main : null,
+          }}
+        >
           <ListItemButton
             onClick={() => {
               navigate("/");
@@ -64,7 +78,14 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
           </ListItemButton>
         </ListItem>
 
-        <ListItem disablePadding>
+        <ListItem
+          disablePadding
+          sx={{
+            bgcolor:
+              // @ts-ignore
+              locate.pathname === "/add" ? theme.palette.malak.main : null,
+          }}
+        >
           <ListItemButton
             onClick={() => {
               navigate("add");

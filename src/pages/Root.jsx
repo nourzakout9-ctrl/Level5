@@ -1,5 +1,5 @@
 import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
-import { pink, teal } from "@mui/material/colors";
+import { teal } from "@mui/material/colors";
 import Appbar from "component/Appbar";
 import Drawerr from "component/Drawerr";
 import { useState } from "react";
