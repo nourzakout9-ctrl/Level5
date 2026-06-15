@@ -8,7 +8,7 @@ export default function Root() {
     <div>
       <Appbar drawerWidth={drawerWidth} />
       <Drawerr drawerWidth={drawerWidth} />
-    <Box
+    <Box component="main"
     sx={{ml: `${drawerWidth}px`, display:"flex", justifyContent:"center", mt:"60px"}}>
         <Outlet />
     </Box>
