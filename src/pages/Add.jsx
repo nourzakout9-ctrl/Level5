@@ -8,6 +8,7 @@ const ColorButton = styled(Button)(({ theme }) => ({
   backgroundColor: indigo[500],
   '&:hover': {
     backgroundColor: indigo[700],
+    scale: "0.9"
   },
 }));
 
