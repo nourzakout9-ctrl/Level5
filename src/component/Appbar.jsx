@@ -6,15 +6,15 @@ import Avatar from "@mui/material/Avatar";
 import { IconButton } from "@mui/material";
 import MenuIcon from '@mui/icons-material/Menu';
 
-export default function Appbar({ drawerWidth, setDisplay }) {
+export default function Appbar({ drawerWidth, showDrawer }) {
   return (
     <AppBar
       position="static"
       sx={{ width: {sm: `calc(100% - ${drawerWidth}px)`}, ml: {xs:0, sm:`${drawerWidth}px`} }}>
       <Toolbar>
-        <IconButton sx={{display: {sm:"none"}, color:"inherit"}} 
+        <IconButton sx={{display: {sm:"none"}, color:"inherit", mr:"10px"}} 
         onClick={() => {
-          setDisplay("block")
+          showDrawer()
         }
         }><MenuIcon/></IconButton>
         <Link
