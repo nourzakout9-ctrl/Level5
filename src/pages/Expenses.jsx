@@ -1,8 +1,18 @@
-import { IconButton, Paper, Typography } from "@mui/material";
+import { Box, IconButton, Paper, Typography } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
+import { useEffect } from "react";
+import { useState } from "react";
 export default function Expenses() {
+  const [myData, setMyData] = useState([]);
+  useEffect(() => {
+    fetch("http://localhost:3001/myData")
+.then((response) => response.json())
+.then((data) => setMyData(data));
+  }, []) 
   return (
-    <div>
+    <Box>
+      {myData.map((item) => {
+        return(
       <Paper
         sx={{
           width: "350px",
@@ -22,7 +32,7 @@ export default function Expenses() {
             fontSize: "20px",
           }}
         >
-          Book
+          {item.title}
         </Typography>
         <Typography
           variant="h6"
@@ -33,120 +43,17 @@ export default function Expenses() {
             opacity: "0.7",
           }}
         >
-          100$
+          {item.price}$
         </Typography>
         <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
           <CloseIcon />
         </IconButton>
       </Paper>
-        <Paper
-        sx={{
-          width: "350px",
-          display: "flex",
-          justifyContent: "space-between",
-          mt: "25px",
-          pb: "10px",
-          pt: "10px",
-          pl: "10px",
-          position: "relative",
-        }}
-      >
-        <Typography
-          variant="h5"
-          sx={{
-            ml: "15px",
-            fontSize: "20px",
-          }}
-        >
-          Book
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            mr: "35px",
-            fontSize: "20px",
-            fontWeight: "600",
-            opacity: "0.7",
-          }}
-        >
-          100$
-        </Typography>
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
-          <CloseIcon />
-        </IconButton>
-      </Paper>
-        <Paper
-        sx={{
-          width: "350px",
-          display: "flex",
-          justifyContent: "space-between",
-          mt: "25px",
-          pb: "10px",
-          pt: "10px",
-          pl: "10px",
-          position: "relative",
-        }}
-      >
-        <Typography
-          variant="h5"
-          sx={{
-            ml: "15px",
-            fontSize: "20px",
-          }}
-        >
-          Book
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            mr: "35px",
-            fontSize: "20px",
-            fontWeight: "600",
-            opacity: "0.7",
-          }}
-        >
-          100$
-        </Typography>
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
-          <CloseIcon />
-        </IconButton>
-      </Paper>
-        <Paper
-        sx={{
-          width: "350px",
-          display: "flex",
-          justifyContent: "space-between",
-          mt: "25px",
-          pb: "10px",
-          pt: "10px",
-          pl: "10px",
-          position: "relative",
-        }}
-      >
-        <Typography
-          variant="h5"
-          sx={{
-            ml: "15px",
-            fontSize: "20px",
-          }}
-        >
-          Book
-        </Typography>
-        <Typography
-          variant="h6"
-          sx={{
-            mr: "35px",
-            fontSize: "20px",
-            fontWeight: "600",
-            opacity: "0.7",
-          }}
-        >
-          100$
-        </Typography>
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
-          <CloseIcon />
-        </IconButton>
-      </Paper>
-    </div>
+        )
+      }
+      )}
+
+
+    </Box>
   );
 }

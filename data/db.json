@@ -9,6 +9,27 @@
       "id": "b261",
       "title": "drink",
       "price": 100
+    },
+    {
+      "id": "2882",
+      "title": "clicck",
+      "price": 20
+    },
+    {
+      "id": "4faf",
+      "title": "drink",
+      "price": 50
+    },
+    {
+      "id": "048a",
+      "title": "ggg",
+      "price": 50
+    },
+    {
+      "title": "teaa",
+      "price": 11,
+      "id": "AP4Dm9Isi44"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

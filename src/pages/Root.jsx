@@ -5,7 +5,7 @@ import Drawerr from "component/Drawerr";
 import React from "react";
 import { useMemo, useState } from "react";
 import { Outlet } from "react-router";
-import getDesignToknes from "styles/Theme";
+import getDesignTokens from "styles/Theme";
 const drawerWidth = 240;
 export default function Root() {
   const [mode, setmode] = useState(
@@ -16,7 +16,7 @@ export default function Root() {
         : "dark",
   );
   const Theme = React.useMemo(() =>
-    createTheme(getDesignToknes(mode)) , [mode]
+    createTheme(getDesignTokens(mode)) , [mode]
   );
 
   const [Display, setDisplay] = useState("none");
