@@ -13,7 +13,7 @@ export default function Expenses() {
     <Box>
       {myData.map((item) => {
         return(
-      <Paper
+      <Paper key={item.id}
         sx={{
           width: "350px",
           display: "flex",
@@ -45,7 +45,11 @@ export default function Expenses() {
         >
           {item.price}$
         </Typography>
-        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}>
+        <IconButton sx={{ position: "absolute", top: "0", right: "0" }}
+        onClick={() => {
+          fetch(`http://localhost:3001/myData/${item.id}`,{ method: "DELETE"})
+        }
+        }>
           <CloseIcon />
         </IconButton>
       </Paper>

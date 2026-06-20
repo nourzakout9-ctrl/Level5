@@ -21,7 +21,7 @@ export default function Add() {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState(0);
   return (
-    <Box component="form" sx={{ width: "400px" }}>
+    <Box component="form" sx={{ width: "400px" }} autoComplete="off">
       <TextField
       onChange={(eo) => {
         setTitle(eo.target.value)
