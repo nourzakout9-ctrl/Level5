@@ -16,7 +16,7 @@ import TuneIcon from "@mui/icons-material/Tune";
 import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
-export default function Drawerr({ drawerWidth, setMyMode }) {
+export default function Drawerr({ drawerWidth, setMyMode, Display }) {
   let locate = useLocation();
   console.log(locate.pathname);
   let navigate = useNavigate();
@@ -24,7 +24,7 @@ export default function Drawerr({ drawerWidth, setMyMode }) {
   return (
     <Drawer
       sx={{
-        display: {xs: "none" , sm:"block"},
+        display: {xs: Display , sm:"block"},
         
         width: `${drawerWidth}px`,
         flexShrink: 0,

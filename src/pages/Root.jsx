@@ -1,4 +1,4 @@
-import { Box, createTheme, CssBaseline, ThemeProvider } from "@mui/material";
+import { Box, createTheme, CssBaseline, ThemeProvider} from "@mui/material";
 import { teal } from "@mui/material/colors";
 import Appbar from "component/Appbar";
 import Drawerr from "component/Drawerr";
@@ -29,15 +29,15 @@ export default function Root() {
           }),
     },
   });
-
+const [Display, setDisplay] = useState("none");
   return (
      <ThemeProvider theme={darkTheme}>
         <CssBaseline />
     <div>
-      <Appbar drawerWidth={drawerWidth} />
-      <Drawerr drawerWidth={drawerWidth} setMyMode={setmode} />
+      <Appbar drawerWidth={drawerWidth} setDisplay={setDisplay} />
+      <Drawerr drawerWidth={drawerWidth} setMyMode={setmode} Display={Display} />
     <Box component="main"
-    sx={{ml: `${drawerWidth}px`, display:"flex", justifyContent:"center", mt:"60px"}}>
+    sx={{ml: {sm :`${drawerWidth}px`}, display:"flex", justifyContent:"center", mt:"60px"}}>
         <Outlet />
     </Box>
     </div>
