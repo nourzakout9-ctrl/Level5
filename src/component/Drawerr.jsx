@@ -17,10 +17,18 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import { useLocation, useNavigate } from "react-router";
 import { Brightness4, Brightness7 } from "@mui/icons-material";
 export default function Drawerr({ drawerWidth, setMyMode,hideDrawer, Display, typeDrawer }) {
+const listItem = [
+    {text: "Expenses", icon: <MonetizationOnIcon />, path: "/"},
+    {text: "Add", icon: <AddBoxIcon />, path: "/add"},
+    {text: "Profile", icon: <AccountBoxIcon />, path: "/profile"},
+    {text: "Settings", icon: <TuneIcon />, path: "/settings"},
+  ];
+
   let locate = useLocation();
   console.log(locate.pathname);
   let navigate = useNavigate();
   const theme = useTheme();
+
   return (
     <Drawer
       sx={{
@@ -65,61 +73,30 @@ export default function Drawerr({ drawerWidth, setMyMode,hideDrawer, Display, ty
         </ListItem>
 
         <Divider />
-
-        <ListItem
+{listItem.map((item) => {
+  return(
+    <ListItem key={item.text}
           disablePadding
           sx={{
             // @ts-ignore
-            bgcolor: locate.pathname === "/" ? theme.palette.malak.main : null,
+            bgcolor: locate.pathname === item.path ? theme.palette.malak.main : null,
           }}
         >
           <ListItemButton
             onClick={() => {
-              navigate("/");
+              navigate(item.path);
             }}
           >
             <ListItemIcon>
-              <MonetizationOnIcon />
+              {item.icon}
             </ListItemIcon>
-            <ListItemText primary="Expenese" />
+            <ListItemText primary={item.text} />
           </ListItemButton>
         </ListItem>
+  )
+}
+)}
 
-        <ListItem
-          disablePadding
-          sx={{
-            bgcolor:
-              // @ts-ignore
-              locate.pathname === "/add" ? theme.palette.malak.main : null,
-          }}
-        >
-          <ListItemButton
-            onClick={() => {
-              navigate("add");
-            }}
-          >
-            <ListItemIcon>
-              <AddBoxIcon />
-            </ListItemIcon>
-            <ListItemText primary="Add" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <AccountBoxIcon />
-            </ListItemIcon>
-            <ListItemText primary="Profile" />
-          </ListItemButton>
-        </ListItem>
-        <ListItem disablePadding>
-          <ListItemButton>
-            <ListItemIcon>
-              <TuneIcon />
-            </ListItemIcon>
-            <ListItemText primary="Settings" />
-          </ListItemButton>
-        </ListItem>
         <ListItem disablePadding>
           <ListItemButton>
             <ListItemIcon>
@@ -127,7 +104,7 @@ export default function Drawerr({ drawerWidth, setMyMode,hideDrawer, Display, ty
             </ListItemIcon>
             <ListItemText primary="Logout" />
           </ListItemButton>
-        </ListItem>
+        </ListItem> 
       </List>
     </Drawer>
   );
