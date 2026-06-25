@@ -8,7 +8,7 @@ export default function Expenses() {
     fetch("http://localhost:3001/myData")
 .then((response) => response.json())
 .then((data) => setMyData(data));
-  }, []) 
+  }, [myData]) 
   return (
     <Box>
       {myData.map((item) => {

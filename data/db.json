@@ -1,10 +1,14 @@
 {
   "myData": [
     {
-      "id": "2882",
-      "title": "clicck",
-      "price": 20
+      "id": "4faf",
+      "title": "drink",
+      "price": 50
+    },
+    {
+      "id": "d9c0",
+      "title": "food",
+      "price": 100
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
