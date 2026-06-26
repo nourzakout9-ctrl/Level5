@@ -3,6 +3,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { useEffect } from "react";
 import { useState } from "react";
 export default function Expenses() {
+  let amount = 0;
   const [myData, setMyData] = useState([]);
   useEffect(() => {
     fetch("http://localhost:3001/myData")
@@ -12,6 +13,7 @@ export default function Expenses() {
   return (
     <Box>
       {myData.map((item) => {
+        amount += item.price;
         return(
       <Paper key={item.id}
         sx={{
@@ -56,6 +58,8 @@ export default function Expenses() {
         )
       }
       )}
+      <Typography variant="h6" sx={{mt:"40px", width:"100%" , textAlign:"center"}}>
+        You Spend ${amount}</Typography>
 
 
     </Box>
