@@ -5,47 +5,36 @@ import Drawerr from "component/Drawerr";
 import React from "react";
 import { useMemo, useState } from "react";
 import { Outlet } from "react-router";
-import getDesignTokens from "styles/Theme";
+import getDesignToknes from "styles/Theme";
 const drawerWidth = 240;
 export default function Root() {
-  const [mode, setmode] = useState(
+  const [mode, setMyMode] = useState(
     localStorage.getItem("currentMode") === null
       ? "dark"
       : localStorage.getItem("currentMode") === "light"
         ? "light"
         : "dark",
   );
-  const Theme = React.useMemo(() =>
-    createTheme(getDesignTokens(mode)) , [mode]
-  );
+  const Theme = React.useMemo(() => createTheme(getDesignToknes(mode)), [mode]);
 
   const [Display, setDisplay] = useState("none");
   const [typeDrawer, setTypeDrawer] = useState("permanent");
   const showDrawer = () => {
-    setTypeDrawer("temporary")
-          setDisplay("block")
-  }
+    setTypeDrawer("temporary");
+    setDisplay("block");
+  };
 
   const hideDrawer = () => {
-    setTypeDrawer("permanent")
-        setDisplay("none")
+    setTypeDrawer("permanent");
+    setDisplay("none");
+  };
 
-  }
-  
-  
   return (
     <ThemeProvider theme={Theme}>
       <CssBaseline />
       <div>
-        <Appbar
-          drawerWidth={drawerWidth}
-         showDrawer={showDrawer}        />
-        <Drawerr
-          drawerWidth={drawerWidth}
-          setMyMode={setmode}
-          Display={Display}
-          typeDrawer={typeDrawer}
-         hideDrawer={hideDrawer}        />
+        <Appbar drawerWidth={drawerWidth} showDrawer={showDrawer} />
+        <Drawerr {...{drawerWidth,setMyMode, Display, typeDrawer, hideDrawer}}/>
         <Box
           component="main"
           sx={{
